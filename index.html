@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trying to Quit Your Bad Habits Is Making Them 3x Stronger — Stanford Neuroscience Proved It</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:          #1a1208;
+      --warm-mid:     #5c4a2a;
+      --accent:       #c8622a;
+      --accent-light: #f0e0d0;
+      --paper:        #faf7f2;
+      --rule:         #e0d8cc;
+      --serif:        'Playfair Display', Georgia, serif;
+      --body:         'Source Serif 4', Georgia, serif;
+      --mono:         'DM Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      padding: 0 32px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-pub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+    .topbar-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    /* ── Article container ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 56px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+    .subtitle {
+      font-family: var(--body);
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--warm-mid);
+      line-height: 1.65;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .byline-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--accent-light);
+      letter-spacing: .06em;
+      flex-shrink: 0;
+    }
+    .byline-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .byline-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .byline-detail {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+    }
+
+    /* ── Body typography ── */
+    .article-body {
+      max-width: 680px;
+    }
+    p {
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 1.75em;
+    }
+    p strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+    p em {
+      font-style: italic;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 56px 0 28px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* ── Pull quote ── */
+    .pullquote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 28px 36px;
+      margin: 48px 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .pullquote cite {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      font-style: normal;
+      margin-top: 14px;
+    }
+
+    /* ── Callout box ── */
+    .callout {
+      background: var(--ink);
+      color: var(--accent-light);
+      padding: 28px 36px;
+      border-radius: 2px;
+      margin: 48px 0;
+    }
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .callout p {
+      color: var(--accent-light);
+      font-size: .98rem;
+      font-weight: 300;
+      margin-bottom: 0;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      margin: 52px 0;
+      color: var(--rule);
+      font-size: 18px;
+      letter-spacing: 14px;
+    }
+
+    /* ── Article image ── */
+    .article-img {
+      margin: 44px 0;
+    }
+    .article-img img {
+      width: 100%;
+      border-radius: 2px;
+      display: block;
+    }
+    .article-img figcaption {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      margin-top: 10px;
+    }
+
+    /* ── Tags ── */
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--warm-mid);
+      border: 1px solid var(--rule);
+      padding: 6px 14px;
+      border-radius: 2px;
+    }
+
+    /* ── CTA Newsletter ── */
+    .cta-wrapper {
+      background: var(--ink);
+      padding: 72px 32px;
+      margin-top: 0;
+    }
+    .cta-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .cta-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .cta-eyebrow span {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .cta-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: #faf7f2;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -.01em;
+    }
+    .cta-heading em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .cta-body {
+      font-family: var(--body);
+      font-size: .98rem;
+      font-weight: 300;
+      color: #b8a898;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .cta-bullets {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+    .cta-bullets li {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .05em;
+      color: #d0c4b4;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cta-bullets li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .cta-form { margin-bottom: 16px; }
+    .cta-wrapper .seva-fields {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      width: 100%;
+    }
+    .cta-wrapper .formkit-field {
+      flex: 1 1 auto;
+    }
+    .formkit-input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #faf7f2;
+      outline: none;
+    }
+    .formkit-input::placeholder { color: #6b5a4a; opacity: 1; }
+    .formkit-input:focus { border-color: var(--accent); }
+    .formkit-submit {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+      padding: 14px 28px;
+    }
+    .formkit-submit:hover { background: #a8501e; }
+    .cta-disclaimer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: #6b5a4a;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .cta-disclaimer strong {
+      color: #a0907e;
+      font-weight: 500;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .container { padding: 0 20px 80px; }
+      .hero { padding: 48px 0 32px; }
+      .topbar { padding: 0 20px; }
+      .cta-wrapper { padding: 48px 20px; }
+      .cta-wrapper .seva-fields { flex-wrap: wrap; }
+      .pullquote { padding: 20px 24px; font-size: 1.1rem; }
+      .callout { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <nav class="topbar">
+    <span class="topbar-pub">Julian Locke</span>
+    <span class="topbar-meta">Habits &amp; Neuroscience · 8 min read</span>
+  </nav>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="tag-pill">Habits &amp; Neuroscience</div>
+      <h1>Trying to Quit Your Bad Habits Is Making Them 3x Stronger — Stanford Neuroscience Proved It</h1>
+      <p class="subtitle">Your willpower isn't broken. You're feeding the exact neural circuit you're trying to starve.</p>
+    </header>
+
+    <!-- Article Body -->
+    <div class="article-body">
+
+      <!-- HOOK -->
+      <p>Every time you white-knuckle yourself away from your phone, you make the addiction stronger. That's not a metaphor. That's a neural circuit physically reinforcing itself inside your skull — and the force powering that reinforcement is your own willpower.</p>
+
+      <p>You've tried to quit 43 times. You've moved the apps to the last screen, deleted them, reinstalled them, set timers, bought a $40 analog alarm clock specifically to keep your phone out of the bedroom. You've announced to four separate people that you're "cutting back," and each time you were back to scrolling at full intensity within 96 hours. You blamed discipline. You blamed environment. You blamed stress. You never blamed the method — because the method is what every habit book and productivity influencer has been selling you for the last decade. Identify the bad habit. Apply willpower. Replace it with something better. Simple.</p>
+
+      <p>It's not simple. It's backwards. And the neuroscience behind why it fails explains exactly why 90% of people who try to change a habit are still fighting the same habits three years later.</p>
+
+      <!-- Hero illustration -->
+      <figure class="article-img">
+        <img src="img-1.png" alt="A figure at a desk caught between impulse and resistance — two neural pathways in conflict">
+        <figcaption>The harder you fight a neural circuit, the more you activate it.</figcaption>
+      </figure>
+
+      <div class="divider">• • •</div>
+
+      <!-- FAILURE CONFESSION -->
+      <p>I spent 14 months building what I told myself would be my first real business. Content, automation, scaled channels, passive income. I had a plan that I'd mapped down to weekly milestones. I knew the numbers: if I executed on the plan consistently, I was looking at $22,000 in revenue by month twelve. I did not execute consistently. I spent between 3 and 4 hours of every single working day watching YouTube videos <em>about</em> building that business instead of actually building it. I tracked it. 1,260 hours in 14 months. Gone.</p>
+
+      <p>I tried every quit strategy available. Cold turkey Tuesdays where I locked my phone in my car. Browser extensions that hard-blocked YouTube after 20 minutes. A Post-it note on my laptop that said "STOP WASTING TIME" — which sat there for four months while I watched another 580 hours of content I absolutely did not need. The harder I tried to stop, the more I thought about stopping. The more I thought about stopping, the more I thought about YouTube. By the end of month six I was watching more than when I started, and feeling genuine shame about it every single night. I lost the $22,000. Not to bad luck. To a neurological trap I'd been building myself, one failed quit attempt at a time.</p>
+
+      <!-- MECHANISM introduction -->
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>The Law Your Brain Runs On</h2>
+      </div>
+
+      <p>In 1949, a Canadian psychologist named Donald Hebb published a principle that every serious neuroscientist since has treated as foundational: <strong>neurons that fire together, wire together.</strong> When two behaviors happen simultaneously and repeatedly, the neural circuits governing those behaviors physically fuse. The connection between them becomes stronger with every repetition, like rope fibers twisting tighter with each rotation.</p>
+
+      <p>This is how any habit forms. You drink coffee while reading every morning for 60 days, and eventually the smell of coffee alone makes you reach for your phone. The two behaviors have merged into a single neural event. The coffee is the trigger. The reading fires automatically. You don't decide to read — you just do it, because your brain wired the two actions together and now runs them as one.</p>
+
+      <p>Stanford's neuroscience research puts the number at somewhere between 70% and 90% of all daily behavior running on exactly this mechanism. You're not consciously deciding most of what you do. You're running pre-built neural programs that your past behavior burned into your brain. The same programs that make you productive can be the ones holding you back — and the ones holding you back run just as automatically as the good ones.</p>
+
+      <!-- Illustration 2: Hebb's Law neural circuit -->
+      <figure class="article-img">
+        <img src="img-2.png" alt="Two neural pathways soldering together — the physical mechanics of habit formation">
+        <figcaption>Neurons that fire together, wire together. Every repetition tightens the bond.</figcaption>
+      </figure>
+
+      <div class="pullquote">
+        The moment you consciously think "I must not touch my phone," you activate the phone-desire circuit. You've just reinforced the habit you were trying to break.
+        <cite>— The ironic process, documented</cite>
+      </div>
+
+      <!-- MECHANISM: The trap -->
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Why Willpower Makes It Worse</h2>
+      </div>
+
+      <p>Here's where most people's strategy collapses. When you sit down at your desk and consciously think "I am <em>not</em> going to touch my phone," two distinct things happen inside your brain simultaneously. The circuit governing "I'm resisting the phone" fires. And the circuit governing "I want my phone" also fires — because you just thought about it. Both circuits activate at the same moment. Hebb's Law kicks in. The resistance circuit and the desire circuit fuse together. Every time you fight the urge, you drill the urge deeper.</p>
+
+      <p>Do this 40 times and the math becomes brutal. The act of resisting your phone becomes neurologically <em>linked</em> to wanting your phone. You've spent all that willpower not eliminating the circuit — you've spent it rebuilding it from scratch, stronger. This is documented. It has a name: the ironic process theory. Psychologist Daniel Wegner demonstrated in 1987 that actively suppressing a thought increases its frequency. The brain doesn't process the word "don't." It processes the subject. Tell yourself not to think about a white bear and you cannot stop thinking about a white bear.</p>
+
+      <p>You are not weak. You are running the wrong program. And the program you're running was designed, at the neurological level, to fail.</p>
+
+      <div class="callout">
+        <div class="callout-label">The Real Problem</div>
+        <p>The standard quit-bad-habits method — awareness, willpower, replacement — activates the bad habit's neural circuit every single time you try to use it. You cannot starve a circuit by feeding it. The only way out is to stop fighting it and start hijacking it.</p>
+      </div>
+
+      <!-- MECHANISM: The fix -->
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>The Task Blanket: Using Your Worst Habit Against Itself</h2>
+      </div>
+
+      <p>The fix is counterintuitive to the point of feeling stupid when you first hear it. You don't fight the trigger. You don't try to eliminate it. You hijack it. You let the bad habit fire — and then, in the instant you become aware it's happening, you use that awareness as a launchpad.</p>
+
+      <p>The concept, built on Hebb's Law, works in three stages: a start signal, the new behavior, and an end signal. Think of it as a blanket you wrap around the bad habit — the bad habit becomes the opening act, and the new behavior runs immediately after. Every time the sequence fires, the neural connection between your bad habit trigger and your new behavior gets stronger. You're not eliminating the circuit. You're extending it. You're attaching something useful to the end of something destructive, until eventually the useful thing runs on its own momentum.</p>
+
+      <p>The start signal is the first critical piece. The moment you notice you've picked up your phone — or opened Netflix, or reached for the snack, or done whatever your personal version of self-sabotage looks like — that awareness is your gun going off. You establish a fixed physical action tied to that moment: stand up and stretch, say "let's go" out loud, drink a glass of water. It doesn't matter what the action is. What matters is that it's the same action every time, and it happens immediately. This creates a neurological separator. It's the gap between the old circuit and the new one.</p>
+
+      <!-- Illustration 3: task blanket / book on desk -->
+      <figure class="article-img">
+        <img src="img-3.png" alt="An open book placed deliberately on a desk, phone face-down in the background — the new habit taking its slot">
+        <figcaption>One page. That's the whole entry point. Everything else follows.</figcaption>
+      </figure>
+
+      <p>After the start signal, you execute the new behavior. And here's where people destroy their own progress: they make it too big. One page of a book. Ten pushups. One minute of reviewing their goals. That's it. The rule is 5 to 10 minutes maximum, and you keep it there until the sequence runs without effort. You are not trying to read more books today. You are not trying to get fit today. You are burning a new neural track. You cannot bulldoze a neural track into existence — you have to wear it in, one repetition at a time, until the brain treats it as infrastructure. Make the habit too large and you break the chain. Break the chain and the circuit doesn't form.</p>
+
+      <p>Then comes the end signal — the part almost everyone skips. After you do the one page, the ten pushups, the one minute — you perform a fixed closing action. You close the book and place it in the same spot. You take one deliberate breath. You set your pen down. The end signal tells your brain that this sequence is a complete, closed loop. Think about brushing your teeth. Nobody stops halfway through because they're depressed. Nobody brushes only the front teeth because they're tired. The entire sequence — open toothpaste, brush, rinse, set brush down — runs automatically to completion regardless of your emotional state that morning. You're building the same kind of loop. Once the brain recognizes a sequence as closed, it runs the whole thing without you having to decide anything.</p>
+
+      <div class="pullquote">
+        You need roughly 3 to 6 weeks before the first phase runs automatically. Not because it's hard — because that's how long the brain takes to wire new infrastructure.
+        <cite>— Based on neuroplasticity research, Stanford Neurobiology</cite>
+      </div>
+
+      <!-- Phase 2: Replace the bad habit entirely -->
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Phase Two: Pulling the Weed Out by the Root</h2>
+      </div>
+
+      <p>Once the sequence runs without effort — once you do the start signal and the new behavior without having to remind yourself, without having to negotiate with yourself — you're ready for phase two. You shorten the chain. You pull the bad habit out of the sequence entirely. The trigger is still there. The start signal is still there. But the old behavior — the scrolling, the couch collapse, the mindless snack — no longer has a slot. The trigger fires, you hit the start signal, and you go directly into the new habit. The bad behavior, cut out of the sequence, quietly dies of neglect.</p>
+
+      <p>This is the piece that no willpower-based method can deliver. You never had to fight anything. You never had to grind through resistance on low-sleep mornings or after terrible days. The sequence doesn't care about your mood. It runs on the same mechanism that gets you out of bed and into the bathroom without consciously deciding to — a neural pathway so established that it operates below the threshold of conscious thought. You're not relying on motivation. You're relying on infrastructure you built.</p>
+
+      <p>If the bad habit still pulls you back during phase two, that means the circuit isn't fully formed yet. You don't force it. You go back to phase one and run another two to three weeks. No judgment, no shame spiral — those are both forms of conscious focus on the bad habit, which you now know is the last thing you want. You run the sequence, every single day, until the new behavior is as automatic as toothbrushing. That's the only metric that matters.</p>
+
+      <div class="divider">• • •</div>
+
+      <!-- DIRECTIVE -->
+      <p>You just read this. You're holding your phone right now, which means you already have the trigger in your hand. Put it face-down. Say "let's go" out loud — actually out loud, not in your head, because the physical act of speaking engages a different neural pathway than thinking does. Open whatever book you've been meaning to read for the last three months. Read one page. Close it. Put it back in the same spot. That's the entire sequence. It takes 90 seconds.</p>
+
+      <p>It will not feel meaningful. The sequence will feel completely unremarkable — which is exactly the point. The neural infrastructure being built right now is invisible. It looks like nothing. In three weeks it will run automatically every time you pick up your phone. In six weeks the phone will start to feel like the start signal for the book, and you'll reach for both of them together without thinking. The version of you who understood this and never acted on it is still scrolling TikTok at midnight, still broke, still explaining to himself why this year will be different. The version who put the phone down, said "let's go," and read one page today is building something that compounds silently while everyone else fights themselves.</p>
+
+      <p>Do it now. The phone is already in your hand. The choice isn't whether you're disciplined enough — you've proven you're not, and neither was I. The choice is whether you're going to be the person who uses the mechanism or the person who keeps fighting it. Stop fighting. Start hijacking. One page.</p>
+
+    </div><!-- /.article-body -->
+
+    <!-- Tags -->
+    <div class="tags">
+      <span class="tag">Habits</span>
+      <span class="tag">Neuroscience</span>
+      <span class="tag">Productivity</span>
+      <span class="tag">Self Improvement</span>
+      <span class="tag">Personal Development</span>
+    </div>
+
+  </div><!-- /.container -->
+
+  <!-- Newsletter CTA -->
+  <section class="cta-wrapper">
+    <div class="cta-inner">
+      <div class="cta-eyebrow"><span></span>Julian Locke · Private Newsletter</div>
+      <h2 class="cta-heading">What Medium Won't<br><em>Let Me Publish.</em></h2>
+      <p class="cta-body">
+        The ideas in this article are just the surface. I send one email with the kind of thinking that gets flagged, throttled, or quietly buried on every major platform. No algorithm. No editor. No filter.
+      </p>
+      <ul class="cta-bullets">
+        <li>How the world actually works — the mechanics they don't teach in school</li>
+        <li>The real psychology of money, power, and leverage</li>
+        <li>How to use your subconscious mind the way high-performers actually do it</li>
+        <li>The conversations that happen behind closed doors — and what to do with them</li>
+        <li>Moves that look counterintuitive from the outside, but compound quietly</li>
+      </ul>
+      <div class="cta-form" id="cta-form-wrap">
+        <div class="seva-fields">
+          <div class="formkit-field">
+            <input class="formkit-input" id="brevo-email-input" type="email" placeholder="your@email.com" required aria-label="Email Address" />
+          </div>
+          <button class="formkit-submit" id="brevo-submit-btn" type="button">Get Access</button>
+        </div>
+      </div>
+      <p class="cta-disclaimer">
+        <strong>Only register if you're serious about changing your life. Casual readers need not apply.</strong>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var btn    = document.getElementById('brevo-submit-btn');
+    var input  = document.getElementById('brevo-email-input');
+    var wrap   = document.getElementById('cta-form-wrap');
+
+    if (!btn || !input) return;
+
+    btn.addEventListener('click', function() {
+      var email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        input.reportValidity();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending\u2026';
+
+      var formData = new FormData();
+      formData.append('EMAIL', email);
+      formData.append('email_address_check', '');
+      formData.append('locale', 'en');
+
+      fetch('https://fed3751b.sibforms.com/serve/MUIFACcwIB8ljAOF_HJ3nRb6_xUQclwKk8xpimBlsoH36ZoiNH76gKig7QFcdUvJiRnnm3VAvM_9n301ZdTJgNmxZRqhx0i24A3XgWLWChoRRpxb7dTln2W8m3GCQtN8Tl3l_Nn6-7J6yZYR1AODxCB5vAXA4-__EpcPhe1Hw8eg1pwCKDmSCht1j9mpjjU9-rDF-UWc9OMp_uzDVA==', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(function() {
+        wrap.innerHTML = [
+          '<div style="',
+          'background:rgba(200,98,42,.15);',
+          'border:1px solid #c8622a;',
+          'border-radius:2px;',
+          'padding:18px 28px;',
+          'font-family:var(--mono,monospace);',
+          'font-size:12px;',
+          'letter-spacing:.12em;',
+          'color:#ffffff;',
+          'text-align:center;',
+          'text-transform:uppercase;',
+          '">',
+          '\u2713\u2002 You\u2019re in. Please check your spam folder.',
+          '</div>'
+        ].join('');
+      });
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') btn.click();
+    });
+  })();
+  </script>
+
+</body>
+</html>
